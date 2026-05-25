@@ -1,0 +1,47 @@
+DATOS_PROYECTO = [
+    [101, "Completado", "Ana"],
+    [102, "Pendiente", "Luis"],
+    [103, "En Curso", "Ana"],
+    [104, "Pendiente", "Marta"]
+]
+
+INDICE_ESTADO = 1
+INDICE_RECURSO = 2
+
+
+
+def contar_tareas_por_estado(matriz, estado_objetivo):
+    contador = 0
+
+    for tarea in matriz:
+        if tarea[INDICE_ESTADO] == estado_objetivo:
+            contador += 1
+
+    return contador
+
+
+
+def obtener_asignacion_recurso(matriz):
+    filas = len(matriz)
+    columnas = len(matriz[0])
+
+    asignacion_por_columna = []
+
+    for j in range(columnas):
+        columna_actual = [matriz[i][j] for i in range(filas)]
+        asignacion_por_columna.append(columna_actual)
+
+    return asignacion_por_columna
+
+
+estado_buscado = "Pendiente"
+
+conteo_pendientes = contar_tareas_por_estado(
+    DATOS_PROYECTO,
+    estado_buscado
+)
+
+asignaciones = obtener_asignacion_recurso(DATOS_PROYECTO)
+
+print(f"Número de tareas '{estado_buscado}': {conteo_pendientes}")
+print(f"Asignación de recursos: {asignaciones}")

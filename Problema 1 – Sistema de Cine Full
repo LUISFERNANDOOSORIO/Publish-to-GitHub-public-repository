@@ -1,0 +1,76 @@
+FILAS = 5
+ASIENTOS_POR_FILA = 10
+
+
+def inicializar_sala():
+    sala = [[0 for _ in range(ASIENTOS_POR_FILA)] for _ in range(FILAS)]
+    return sala
+
+
+def mostrar_sala(sala):
+    print("\n--- Estado de la Sala ---")
+
+    for f in range(FILAS):
+        print(f"F{f + 1}:", end=" ")
+
+        for estado in sala[f]:
+            if estado == 0:
+                simbolo = "D"
+            elif estado == 1:
+                simbolo = "V"
+            else:
+                simbolo = "R"
+
+            print(simbolo, end=" ")
+
+        print()
+
+
+def validar_asiento(sala, fila, asiento):
+    if 1 <= fila <= 5 and 1 <= asiento <= 10:
+        return 1
+    return 0
+
+
+def obtener_precio(fila):
+    if fila in [1, 2]:
+        return 8000
+    elif fila in [3, 4]:
+        return 6000
+    elif fila == 5:
+        return 4000
+    return 0
+
+
+def vender_asiento(sala, fila, asiento):
+    if validar_asiento(sala, fila, asiento) == 0:
+        return 0
+
+    fila -= 1
+    asiento -= 1
+
+    if sala[fila][asiento] == 0:
+        sala[fila][asiento] = 1
+        return obtener_precio(fila + 1)
+
+    return 0
+
+
+def devolver_asiento(sala, fila, asiento):
+    if validar_asiento(sala, fila, asiento) == 0:
+        return 0
+
+    fila -= 1
+    asiento -= 1
+
+    precio_base = obtener_precio(fila + 1)
+
+    if sala[fila][asiento] == 1:
+        sala[fila][asiento] = 2
+        return precio_base * 0.20
+
+    elif sala[fila][asiento] == 2:
+        sala[fila][asiento] = 0
+        return -1
+
+    return 0

@@ -1,0 +1,54 @@
+VENTAS_POR_MES = {
+    "enero": 1500,
+    "febrero": 2200,
+    "marzo": 1800
+}
+
+LIMITE_BONO = 5000
+
+
+def solicitar_datos():
+    nombre_vendedor = input("Ingrese su nombre: ")
+
+    try:
+        cantidad_nueva = int(input("Ingrese las ventas de abril: "))
+    except ValueError:
+        print("Entrada inválida, usando 0.")
+        cantidad_nueva = 0
+
+    return nombre_vendedor, cantidad_nueva
+
+
+def agregar_ventas(datos_actuales, mes, monto):
+    datos_actuales[mes] = monto
+    return datos_actuales
+
+
+def revisar_bono(ventas_totales, limite):
+    if ventas_totales >= limite:
+        monto_bono = ventas_totales * 0.10
+        print(f"¡Felicidades! Gana un bono de: {monto_bono}")
+    else:
+        print("Siga esforzándose para el bono.")
+
+
+contador = 1
+
+while contador <= 3:
+    print(f"\n--- Iteración {contador} ---")
+
+    vendedor, nuevas_ventas = solicitar_datos()
+
+    ventas_actualizadas = agregar_ventas(
+        VENTAS_POR_MES,
+        "abril",
+        nuevas_ventas
+    )
+
+    total_anual = sum(ventas_actualizadas.values())
+
+    revisar_bono(total_anual, LIMITE_BONO)
+
+    print(f"Ventas de {vendedor}: {total_anual}")
+
+    contador += 1
